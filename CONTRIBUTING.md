@@ -28,6 +28,6 @@ security defects.
 Merging, publication, Pages deployment and tagging are
 separate maintainer decisions. A passing test run does not authorise them.
 
-During the v0.1.0 freeze, review the candidate on `fix/trust-configuration`
+During the v0.1.0 freeze, review the candidate on `main`
 and limit changes to release preparation. Preserve every breach and
 availability regression. Report what actually settled, even when tests pass.

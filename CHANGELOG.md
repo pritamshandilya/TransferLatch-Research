@@ -30,4 +30,4 @@ identify experiments and do not represent published semantic versions.
   reconciles on startup and provides offline inspection. Incompatible
   snapshots block startup. Preserve old databases for review.
 - Refreshed recorded scenarios, documented four reproduced breaches and
-  extended the CI base filter to cover the stack.
+  configured CI for pushes and pull requests targeting `main`.

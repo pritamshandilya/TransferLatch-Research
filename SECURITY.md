@@ -2,16 +2,20 @@
 
 TransferLatch is an unreleased experiment for isolated synthetic data.
 There are no supported production versions or promised response times.
-Review the v0.1.0 candidate on `fix/trust-configuration` until integrated. Include the exact commit when reporting.
+Review the v0.1.0 candidate on
+[TransferLatch-Research’s main branch](https://github.com/pritamshandilya/TransferLatch-Research/tree/main).
+Include the exact commit SHA in your report.
 
 ## Report privately
 
-Do not open a public issue or attach sensitive information to a PR, CI log
-or benchmark. If the repository offers **Security → Advisories → Report a vulnerability**,
-use that private channel. Otherwise contact the maintainer through an existing
-private channel. If neither is available, request a private contact method
-without disclosing the finding. A verified external reporting route is a
-prerequisite for public release.
+While this repository is private, use an established private channel to
+contact the maintainer. If you have no such channel, request one without
+disclosing the finding. Do not post details in issues, pull requests,
+CI logs or benchmarks.
+
+GitHub’s **Report a vulnerability** form is unavailable for private
+repositories. Before public release, maintainers must verify an external
+reporting channel and list it here.
 
 Include the affected component, commit, environment, expected and observed
 behaviour, likely impact and minimal synthetic reproduction. Redact secrets
