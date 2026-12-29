@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>TransferLatch · Security Lab</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="38" viewBox="0 0 36 38" aria-hidden="true"><path fill="#123459" d="M18 1L34 7V18Q34 30 18 37Q2 30 2 18V7Z"/><path fill="#45ebcb" d="M8 12H21V8L29 15L21 21V17H8Z"/><path fill="white" d="M27 20H15V17L8 23L15 29V25H25Z"/></svg>TransferLatch</div>
+<nav><button data-view="lab">Security Lab</button><button data-view="flow">Architecture</button><button data-view="stats">Benchmarks</button></nav>
+<div id="mode"></div>
+</div></header>
+<main class="wrap">
+<section id="lab">
+<div class="intro"><div><h1>Security Lab</h1><p>Explore how TransferLatch verifies payments before money moves.</p></div>
+<span class="safe">Synthetic data only</span></div>
+<div class="layout">
+<aside><div class="panel"><div class="panelHead"><h2>Scenarios</h2><span id="total"></span></div>
+<div id="choices"></div><div class="mobile"><label for="picker">Scenario</label><select id="picker"></select></div></div>
+<button id="guide">How protection works <span>→</span></button>
+</aside>
+<div class="workspace">
+<div id="profiles" class="panel" hidden>
+<div><strong>Synthetic risk signals</strong><p>Beneficiary checks are mandatory. Travel always requires separate confirmation. Location is never identity proof.</p></div>
+<label>Location policy<select id="policy"><option value="strict">Require clearance</option><option value="advisory">Advisory only</option></select></label>
+</div>
+<article id="hero">
+<svg class="art" viewBox="0 0 380 240" aria-hidden="true">
+<defs>
+<pattern id="grid" width="68" height="36" patternUnits="userSpaceOnUse"><path d="M0 18L34 0 68 18 34 36Z" fill="none" stroke="currentColor" opacity=".14" stroke-width=".8"/></pattern>
+<linearGradient id="glass" x2=".95" y2="1"><stop stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="#062947" stop-opacity=".96"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="currentColor" stop-opacity=".25"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+<path id="base" d="M110 165 Q104 161 110 157L210 108Q216 105 222 108L322 157Q328 161 322 165L222 215Q216 218 210 215Z"/>
+<path id="shield" d="M216 28Q244 47 273 48V94Q273 143 216 173Q159 143 159 94V48Q188 47 216 28Z"/>
+</defs>
+<rect width="380" height="240" fill="url(#grid)"/>
+<circle cx="216" cy="116" r="135" fill="url(#halo)"/>
+<g stroke="currentColor" fill="none"><path d="M0 144L68 108 140 146M380 72L340 90 306 72 268 91M340 240L272 204M102 54L162 86" opacity=".55"/>
+<g fill="currentColor"><circle cx="68" cy="108" r="3"/><circle cx="340" cy="90" r="3"/><circle cx="102" cy="54" r="3"/><circle cx="306" cy="72" r="2"/></g>
+<use href="#base" y="14" opacity=".4"/><use href="#base" y="7" fill="#103452" opacity=".75"/><use href="#base" fill="url(#glass)"/>
+<use href="#base" transform="translate(43 32) scale(.8)" opacity=".55"/>
+<ellipse cx="216" cy="170" rx="48" ry="12" fill="currentColor" opacity=".2" stroke="none"/>
+<use href="#shield" x="-9" y="-4" opacity=".45" fill="#103752"/>
+<use href="#shield" fill="url(#glass)" stroke-width="2"/>
+<use href="#shield" transform="translate(22 11) scale(.9)" opacity=".6"/>
+<path d="M216 39V162Q165 135 165 94V54Q192 53 216 39" fill="currentColor" opacity=".12" stroke="none"/>
+<path id="mark" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
+<div class="heroText"><div id="label"></div><h2 id="outcome" aria-live="polite"></h2><p id="story"></p><button id="run"></button></div>
+</article>
+<div id="payment" class="panel"></div>
+<div class="panel trace"><div class="panelHead"><h2>Execution trace</h2><button id="expand">Expand all</button></div><div id="steps"></div></div>
+<div id="stamp"></div>
+</div></div></section>
+<section id="flow" hidden>
+<div class="intro"><div><h1>Architecture</h1><p>Who can authorise a payment, and who can record it?</p></div></div>
+<div id="diagram"></div>
+<div class="panel note"><h2>Why separate the roles?</h2><p>In this illustration, an app with client access alone runs under the assumption that it cannot sign for the independent authority or write directly to the ledger. Only the settlement worker can record the payment. A conflicting signed instruction puts that transaction on hold and requires a new ID and fresh authorisation.</p><p>This lab simulates independent roles on one computer. The launcher holds the test keys. Signatures protect the signed details, but they do not encrypt them or prevent an administrator from replacing the database.</p><button class="primary" data-case="app">Explore a compromised app →</button></div>
+</section>
+<section id="stats" hidden>
+<div class="intro"><div><h1>Benchmarks</h1><p>Historical measurements before independent validators. See the integration guide for new runs.</p></div></div>
+<div id="metrics"></div><div class="panel note"><h2>Throughput &amp; response time</h2><p>Instructions per second include blocked attempts. For 95% of instructions, the response took no longer than the p95 time shown.</p><div id="reports"></div></div>
+<div class="panel note"><h2>How to read these results</h2><p id="method"></p><p>Each recovery test interrupted delivery before acknowledgement, then restarted the worker and delivered the event again. These observations come from a single client using synthetic payments. They do not establish production capacity or guarantee future security.</p></div>
+</section>
+<details class="panel note"><summary>Where trust failed · Four recorded breaches</summary>
+<p>Separate test results from test_trust.py at 829c7a8. These observations stay fixed even in live mode. Each breach test passed because a synthetic debit occurred.</p>
+<ol><li>Replacing the saved trust record and startup maker key together allowed a new signer to settle.</li>
+<li>Restoring a pre-payment database let the same evidence settle again on the restored timeline.</li>
+<li>Genuine approvals settled €10,000 against an intended €1. No independent check asked the payer.</li>
+<li>A trusted provider approved a recipient its original rule denied. The payment settled.</li></ol>
+<p>Changing startup trust alone stopped the worker. Conflicting optional location evidence held the payment across restart with zero debits.</p>
+<p>Architecture is illustrative. Independent enrolment and external rollback checkpoints are future proposals.</p></details>
+<footer>TransferLatch <span>Experimental simulation · No real funds move</span></footer>
+</main>
+<script>const data=/*DATA*/;
+/*SCRIPT*/</script></body></html>

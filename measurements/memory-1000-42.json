@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "size": 1000,
+  "seed": 42,
+  "transport": "memory",
+  "workload_sha256": "5b6077b71b064eec70ee5761f047d3877ba4515aef3abb8a3a4040890129ee9c",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "cpu_max": "400000 100000",
+    "memory_max": "34359738368",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "cryptography": "50.0.0",
+    "kafka_python": null
+  },
+  "seconds": 6.318923971999993,
+  "transactions_per_second": 158.25479218157002,
+  "latency_ms": {
+    "p50": 5.433,
+    "p95": 11.075,
+    "p99": 16.45
+  },
+  "recoveries": 1,
+  "recovered": 1,
+  "restart_ms": {
+    "p50": 216.875,
+    "p95": 216.875,
+    "p99": 216.875
+  },
+  "mismatches": 0,
+  "settlements": 251,
+  "duplicate_settlements": 0,
+  "unauthorised_settlements": 0,
+  "unexpected_ids": {}
+}

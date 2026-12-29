@@ -1,0 +1,49 @@
+name: Research preview tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, feature/v0.1.0-research-preview, feature/validator-framework]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.suite }} (Python 3.12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [regression, kafka]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Run offline regression and verify static replay
+        if: matrix.suite == 'regression'
+        run: |
+          python -m pip check
+          python -m unittest -v
+          python tools/stage_pages.py
+      - name: Install optional client and start local Kafka
+        if: matrix.suite == 'kafka'
+        run: |
+          python -m pip install -r requirements-kafka.txt
+          python -m pip check
+          docker compose up -d --wait --wait-timeout 180
+      - name: Run complete suite with broker tests required
+        if: matrix.suite == 'kafka'
+        env:
+          RUN_KAFKA: '1'
+        run: python -m tools.test_with_kafka
+      - name: Stop local Kafka
+        if: always() && matrix.suite == 'kafka'
+        run: docker compose down
