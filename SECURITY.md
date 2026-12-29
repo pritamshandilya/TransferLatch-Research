@@ -8,14 +8,13 @@ Include the exact commit SHA in your report.
 
 ## Report privately
 
-While this repository is private, use an established private channel to
-contact the maintainer. If you have no such channel, request one without
-disclosing the finding. Do not post details in issues, pull requests,
-CI logs or benchmarks.
+Send vulnerability reports to <pritamshandilya@icloud.com> while the
+repository is private or whenever GitHub’s reporting form is unavailable.
 
-GitHub’s **Report a vulnerability** form is unavailable for private
-repositories. Before public release, maintainers must verify an external
-reporting channel and list it here.
+Once enabled, GitHub private vulnerability reporting is the preferred
+channel. Select **Security → Advisories → Report a vulnerability**.
+
+Do not post details in issues, pull requests, CI logs or benchmarks.
 
 Include the affected component, commit, environment, expected and observed
 behaviour, likely impact and minimal synthetic reproduction. Redact secrets
@@ -66,8 +65,8 @@ been performed.
 ### Maintainer setup
 
 GitHub offers private vulnerability reporting on public repositories only.
-Before visibility changes, approve and test a monitored project mailbox or
-private form with a backup responder. Publish only the approved route.
+Before changing visibility, verify that the approved mailbox receives
+reports and confirm who will monitor it and provide backup coverage.
 After separate public visibility and reporting approval, an administrator can
 
 1. Open the repository and select **Settings** (check the overflow menu).
